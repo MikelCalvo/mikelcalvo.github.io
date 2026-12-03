@@ -76,14 +76,6 @@
             </li>
             <li>
               <a
-                href="https://lab.mikelcalvo.net"
-                target="_blank"
-                class="button"
-                ><i class="fa fa-flask"></i>Lab</a
-              >
-            </li>
-            <li>
-              <a
                 href="https://es.linkedin.com/in/mikelcalvoalonso"
                 target="_blank"
                 class="button"
@@ -139,10 +131,15 @@
     </script>
 
     <script>
-      // Custom simple analytics
-      var xhr = new XMLHttpRequest();
-      xhr.open("GET", "https://lab.mikelcalvo.net/homePageView", true);
-      xhr.send();
+      // Pageview request without cookies; navigation never waits for it.
+      if (window.fetch && navigator.globalPrivacyControl !== true && navigator.doNotTrack !== "1") {
+        fetch("https://wbdn5jwop2lup5gqibva3l3ksa0rgauy.lambda-url.eu-central-1.on.aws/homePageView", {
+          method: "POST",
+          credentials: "omit",
+          keepalive: true,
+          referrerPolicy: "no-referrer"
+        }).catch(function () {});
+      }
     </script>
   </body>
 </html>
